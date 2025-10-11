@@ -20,7 +20,7 @@ export default function Home() {
   const handleAdd = () => {
     if (!newItemName || !newItemPrice) return;
     const item: Item = {
-      id: Date.now(), // unique id
+      id: Date.now(),
       name: newItemName,
       price: parseFloat(newItemPrice),
     };
@@ -114,6 +114,7 @@ export default function Home() {
   return (
 
     <div className="flex flex-col h-screen font-sans bg-[#F0F0F0]">
+
       {/* Header */}
       <header className="sticky top-0 z-50 py-2 bg-[#113E21] text-white shadow-md">
         <div className="container mx-auto flex justify-between items-center">
