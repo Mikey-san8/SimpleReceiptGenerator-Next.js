@@ -113,10 +113,10 @@ export default function Home() {
 
   return (
 
-    <div className="flex flex-col h-screen font-sans bg-[#F0F0F0]">
+    <div className="flex flex-col h-screen bg-[#FEFEFE]">
 
       {/* Header */}
-      <header className="sticky top-0 z-50 py-2 bg-[#113E21] text-white shadow-md">
+      <header className="sticky top-0 z-50 py-2 backdrop-blur-md shadow-md">
         <div className="container mx-auto flex justify-between items-center">
           <label className="text-sm font-bold tracking-wide">SRG by MJS</label>
           <a
