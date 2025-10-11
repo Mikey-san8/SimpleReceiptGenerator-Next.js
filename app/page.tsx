@@ -312,7 +312,7 @@ export default function Home() {
         <div className="w-1/5 shadow-md p-4 bg-[#FEFEFE]">
           <label className="text-lg font-semibold text-[#113E21]">Receipt Preview</label>
           <div className="flex flex-col mt-4">
-            <pre className="font-mono text-sm whitespace-pre-wrap">{receiptPreview()}</pre>
+            <pre className="text-sm whitespace-pre-wrap">{receiptPreview()}</pre>
           </div>
         </div>
       </div>
