@@ -58,8 +58,6 @@ export default function Home() {
   };
 
   const receiptPreview = (): string => {
-    if (items.length === 0) return "No items added yet.";
-
     const now = new Date();
     const dateStr = now.toLocaleString();
     const store = storeName ? storeName.toUpperCase() : "Store Name: Null";
@@ -75,14 +73,18 @@ export default function Home() {
 
     const lineWidth = 30;
 
-    items.forEach((item) => {
-      const name = item.name.length > 18 ? item.name.slice(0, 18) : item.name;
-      const price = `₱${item.price.toFixed(2)}`;
+    if (items.length === 0) {
+      receipt += "No items added yet\n";
+    } else {
+      items.forEach((item) => {
+        const name = item.name.length > 18 ? item.name.slice(0, 18) : item.name;
+        const price = `₱${item.price.toFixed(2)}`;
 
-      const line = name.padEnd(lineWidth - price.length, " ") + price;
-      receipt += line + "\n";
-      total += item.price;
-    });
+        const line = name.padEnd(lineWidth - price.length, " ") + price;
+        receipt += line + "\n";
+        total += item.price;
+      });
+    }
 
     receipt += "-".repeat(lineWidth) + "\n";
 
@@ -120,14 +122,12 @@ export default function Home() {
             href="https://github.com/Mikey-san8"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm rounded-md py-2 px-4 hover:bg-[#B38B59] transition-all"
-          >
+            className="flex items-center gap-2 text-sm rounded-md py-2 px-4 hover:bg-[#B38B59] transition-all">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
               viewBox="0 0 24 24"
-              className="w-4 h-4"
-            >
+              className="w-4 h-4">
               <path
                 fillRule="evenodd"
                 d="M12 .297a12 12 0 00-3.794 23.392c.6.113.82-.26.82-.577v-2.172c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.776.42-1.304.762-1.605-2.665-.303-5.466-1.334-5.466-5.933 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 016.003 0c2.292-1.552 3.298-1.23 3.298-1.23.654 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.805 5.628-5.476 5.924.43.372.823 1.102.823 2.222v3.293c0 .32.218.694.826.576A12.004 12.004 0 0012 .297z"
@@ -141,62 +141,75 @@ export default function Home() {
 
       {/* Main Content */}
       <div className="container mx-auto flex flex-1 gap-6 mt-6">
+
         {/* Sidebar */}
-        <aside className="w-1/4 flex flex-col gap-6 p-6 shadow-md bg-[#FEFEFE]">
+        <aside className="w-1/5 flex flex-col gap-4 p-6 shadow-md bg-[#FEFEFE]">
+
           <label className="text-xl font-semibold text-[#113E21]">Smart Receipt Generator</label>
 
           {/* Store Info */}
-          <div className="flex flex-col gap-4">
-            <label className="text-sm font-semibold text-gray-400">Input store name to be added in your receipt.</label>
+          <label className="text-[0.7rem] text-gray-500">Input store name to be added in your receipt.</label>
+          <div className="relative w-full">
             <input
               type="text"
               placeholder="Store Name"
               value={storeName}
               onChange={(e) => setStoreName(e.target.value)}
-              className="w-full py-2 px-4 rounded shadow focus:outline-none focus:ring-2 focus:ring-[#B38B59] text-black"
+              className="peer p-2 w-full shadow-md focus:outline-none focus:border-transparent"
             />
-            <label className="text-sm text-gray-500">Input store location to be added in your receipt.</label>
+            <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-[#113E21] transition-all duration-300 ease-in-out peer-focus:w-full"></span>
+          </div>
+
+          <label className="text-[0.7rem] text-gray-500">Input store location to be added in your receipt.</label>
+          <div className="relative w-full">
             <input
               type="text"
               placeholder="Store Location"
               value={storeLocation}
               onChange={(e) => setStoreLocation(e.target.value)}
-              className="w-full py-2 px-4 rounded shadow focus:outline-none focus:ring-2 focus:ring-[#B38B59] text-black"
+              className="peer p-2 w-full shadow-md focus:outline-none focus:border-transparent"
             />
+            <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-[#113E21] transition-all duration-300 ease-in-out peer-focus:w-full"></span>
           </div>
 
           {/* Add Item */}
-          <div className="flex flex-col gap-2">
-            <label className="text-sm text-gray-500">New item inputs</label>
+          <label className="text-sm text-gray-500">New item inputs</label>
+          <div className="relative w-full">
             <input
               type="text"
               placeholder="Item Name"
               value={newItemName}
               onChange={(e) => setNewItemName(e.target.value)}
-              className="w-full py-2 px-4 rounded shadow focus:outline-none focus:ring-2 focus:ring-[#B38B59]"
+              className="peer p-2 w-full shadow-md focus:outline-none focus:border-transparent"
             />
+            <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-[#113E21] transition-all duration-300 ease-in-out peer-focus:w-full"></span>
+          </div>
+
+          <div className="relative w-full">
             <input
               type="number"
               placeholder="Price"
               value={newItemPrice}
               onChange={(e) => setNewItemPrice(e.target.value)}
-              className="w-full py-2 px-4 rounded shadow focus:outline-none focus:ring-2 focus:ring-[#B38B59]"
+              className="peer p-2 w-full shadow-md focus:outline-none focus:border-transparent"
             />
-            <div className="flex justify-end gap-2 mt-2">
-              <button
-                onClick={handleClear}
-                className="px-4 py-2 rounded bg-[#B38B59] text-white font-semibold"
-              >
-                Clear
-              </button>
-              <button
-                onClick={handleAdd}
-                className="px-4 py-2 rounded bg-[#B38B59] text-white font-semibold"
-              >
-                Add
-              </button>
-            </div>
+            <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-[#113E21] transition-all duration-300 ease-in-out peer-focus:w-full"></span>
           </div>
+
+          {/* Button Functions */}
+          <div className="flex justify-end gap-2">
+            <button
+              onClick={handleClear}
+              className="px-4 py-2 bg-[#B38B59] text-white font-semibold">
+              Clear
+            </button>
+            <button
+              onClick={handleAdd}
+              className="px-4 py-2 bg-[#B38B59] text-white font-semibold">
+              Add
+            </button>
+          </div>
+
         </aside>
 
         {/* Item List */}
@@ -208,21 +221,19 @@ export default function Home() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="relative flex flex-col p-4 border-t-3 border-[#113E21] shadow-lg"
-              >
+                className="relative flex flex-col p-4 border-t-3 border-[#113E21] shadow-lg">
+
                 {/* Delete button */}
                 <button
                   onClick={() => handleDelete(item.id)}
-                  className="absolute top-2 right-2 hover:text-red-500 transition-colors"
-                >
+                  className="absolute top-2 right-2 hover:text-red-500 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-4 w-4"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    strokeWidth={2}
-                  >
+                    strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
@@ -235,20 +246,18 @@ export default function Home() {
                       type="text"
                       value={editingName}
                       onChange={(e) => setEditingName(e.target.value)}
-                      className="p-1 focus:outline-none focus:ring-2 focus:ring-[#B38B59] shadow-md"
-                    />
+                      className="p-1 focus:outline-none focus:ring-2 focus:ring-[#B38B59] shadow-md" />
                     <label className="text-[12px] text-gray-500">Price</label>
                     <input
                       type="number"
                       value={editingPrice}
                       onChange={(e) => setEditingPrice(e.target.value)}
-                      className="p-1 focus:outline-none focus:ring-2 focus:ring-[#B38B59] shadow-md"
-                    />
+                      className="p-1 focus:outline-none focus:ring-2 focus:ring-[#B38B59] shadow-md" />
                   </div>
                 ) : (
                   <div className="flex flex-col my-5">
-                    <label className="font-semibold">{item.name}</label>
-                    <label>₱ {item.price.toFixed(2)}</label>
+                    <label className="font-semibold truncate">{item.name}</label>
+                    <label className="truncate">₱ {item.price.toFixed(2)}</label>
                   </div>
                 )}
 
@@ -258,22 +267,19 @@ export default function Home() {
                     <>
                       <button
                         onClick={() => handleSave(item.id)}
-                        className="flex-1 py-1 text-sm bg-[#B38B59] text-white"
-                      >
+                        className="flex-1 py-1 text-sm bg-[#B38B59] text-white">
                         Save
                       </button>
                       <button
                         onClick={() => setEditingId(null)}
-                        className="flex-1  py-1 text-sm bg-[#B38B59] text-white"
-                      >
+                        className="flex-1  py-1 text-sm bg-[#B38B59] text-white">
                         Cancel
                       </button>
                     </>
                   ) : (
                     <button
                       onClick={() => handleEdit(item)}
-                      className="flex-1 py-1 text-sm bg-[#B38B59] text-white"
-                    >
+                      className="flex-1 py-1 text-sm bg-[#B38B59] text-white">
                       Edit
                     </button>
 
@@ -293,8 +299,7 @@ export default function Home() {
               <div className="flex justify-end">
                 <button
                   onClick={() => handleGenerateReceipt(receiptPreview())}
-                  className="py-2 px-4 rounded bg-[#B38B59] text-white font-semibold"
-                >
+                  className="py-2 px-4 bg-[#B38B59] text-white font-semibold">
                   Generate Receipt
                 </button>
               </div>
@@ -322,29 +327,32 @@ export default function Home() {
           <li>Customize the receipt with their store name</li>
           <li>Download a professional receipt ready for printing or record-keeping</li>
         </ul>
+        <p className="text-sm mt-2">
+          Generate receipts instantly. For a full system with product database &quot;Point of Sale System&quot;,
+        </p>
+        <p className="text-sm">
+          email me: <span className="font-medium">michaeljoe.saludares.dev@gmail.com</span>
+        </p>
       </div>
 
       {/* Footer */}
       <footer className="sticky bottom-0 z-50 shadow-md">
-        <div className="flex items-center justify-center gap-2 container mx-auto py-4 text-sm">
+        <div className="flex items-center gap-2 container mx-auto py-4 text-sm">
           <label>Developed & Published by MJS. Visit GitHub</label>
           <a
             href="https://github.com/Mikey-san8"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm rounded-md hover:text-[#F0F0F0] transition-all"
-          >
+            className="flex items-center gap-2 text-sm rounded-md hover:text-blue-500 transition-all">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
               viewBox="0 0 24 24"
-              className="w-4 h-4"
-            >
+              className="w-4 h-4">
               <path
                 fillRule="evenodd"
                 d="M12 .297a12 12 0 00-3.794 23.392c.6.113.82-.26.82-.577v-2.172c-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.776.42-1.304.762-1.605-2.665-.303-5.466-1.334-5.466-5.933 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 016.003 0c2.292-1.552 3.298-1.23 3.298-1.23.654 1.652.242 2.873.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.805 5.628-5.476 5.924.43.372.823 1.102.823 2.222v3.293c0 .32.218.694.826.576A12.004 12.004 0 0012 .297z"
-                clipRule="evenodd"
-              />
+                clipRule="evenodd" />
             </svg>
           </a>
           <label>© 2025 Smart Receipt Generator. All rights reserved.</label>
