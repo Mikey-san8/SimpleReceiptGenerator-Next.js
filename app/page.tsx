@@ -288,7 +288,7 @@ export default function Home() {
           {items.length > 0 && (
             <div className="flex flex-col gap-2 mt-4">
               <label className="text-sm text-gray-500">
-                After finalizing the list, click "Generate Receipt" to download your receipt.
+                After finalizing the list, click &quot;Generate Receipt&quot; to download your receipt.
               </label>
               <div className="flex justify-end">
                 <button
