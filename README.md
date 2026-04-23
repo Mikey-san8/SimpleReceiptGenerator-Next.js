@@ -1,4 +1,4 @@
-# User-Smart-Receipt
+# Simple-Receipt-Generator
 
 # About
 With the Smart Receipt Generator, you can quickly create and download receipts for your transactions. You can:
