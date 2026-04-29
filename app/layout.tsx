@@ -9,7 +9,7 @@ const exo2 = Exo_2({
 
 export const metadata: Metadata = {
   title: "Smart Receipt Generator",
-  description: "Generate receipts by adding items. Automatically calculate totals, tax, and discounts.",
+  description: "Generate receipts by adding items.",
 };
 
 export default function RootLayout({
